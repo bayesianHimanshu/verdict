@@ -1,0 +1,27 @@
+experiment:
+  name: "VERDICT Full Validation"
+  version: "1.0.0"
+
+layer1:
+  samples_per_dataset: 20
+  n_stress_runs: 30
+  datasets: ["sop_adherence"]
+
+layer2:
+  samples_per_dataset: 10
+  n_perturbations_per_mode: 10
+  datasets: ["sop_adherence", "adverse_event", "analytical_method"]
+
+layer3:
+  calibration_samples_per_dataset: 100
+  holdout_samples_per_dataset: 50
+  datasets: ["sop_adherence", "adverse_event", "analytical_method"]
+
+full_verdict:
+  demonstration_samples: 20
+  dataset: "sop_adherence"
+
+output:
+  results_dir: "./results"
+  figures_dir: "./results/figures"
+  dpi: 300

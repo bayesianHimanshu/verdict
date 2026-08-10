@@ -1,0 +1,29 @@
+jurors:
+  gpt54:
+    provider: "openai"
+    model_id: "gpt-5.4"
+    tier: "high_capability"
+    supports_logprobs: true
+
+  claude_sonnet45:
+    provider: "bedrock"
+    model_id: "anthropic.claude-sonnet-4-5"
+    tier: "high_capability"
+    supports_logprobs: true
+
+  gemma4_27b:
+    provider: "openrouter"
+    model_id: "google/gemma-4-26b-a4b"
+    tier: "mid_capability"
+    supports_logprobs: true
+
+  smollm3_3b:
+    provider: "huggingface_inference"
+    model_id: "HuggingFaceTB/SmolLM3-3B"
+    tier: "low_capability"
+    supports_logprobs: true
+    note: "Intentional stress-test juror. Low weight expected in RSJC calibration."
+
+minimum_viable_jury_size: 2
+escalation_on_critical_stratum: true
+human_tiebreaker_required_on_disagreement: true

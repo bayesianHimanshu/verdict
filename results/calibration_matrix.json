@@ -1,0 +1,34 @@
+{
+  "juror_names": [
+    "claude_sonnet45",
+    "gpt54"
+  ],
+  "strata": [
+    "low",
+    "medium",
+    "high",
+    "critical"
+  ],
+  "accuracy_matrix": [
+    [
+      0.0,
+      0.1,
+      0.0,
+      0.0
+    ],
+    [
+      0.04,
+      0.78,
+      0.0,
+      0.0
+    ]
+  ],
+  "sample_counts": [
+    50,
+    50,
+    0,
+    0
+  ],
+  "fit_timestamp_utc": "2026-04-07T14:04:21.770167+00:00",
+  "calibration_set_hash": "993ab4352f6222863e289235dde2c3d4209aacf26710b1691bd20789c7bba7b1"
+}

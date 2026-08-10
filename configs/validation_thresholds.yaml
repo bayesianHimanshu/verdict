@@ -1,0 +1,41 @@
+verdict_version: "1.0.0"
+
+layer1_reproducibility:
+  n_runs: 30
+  temperature: 0.0
+  inter_run_delay_ms: 500
+  alpha_composite_weight: 0.4
+  thresholds:
+    rc_surface_min: 0.95
+    rc_distribution_min: 0.90
+    rc_composite_min: 0.92
+    score_std_max_likert5: 0.5
+  marginal_band: 0.03
+
+layer2_faithfulness:
+  n_perturbations_per_mode: 10
+  modes: ["semantic_negation", "factual_corruption", "structural_shuffle"]
+  thresholds:
+    fs_max: 0.70
+    wilcoxon_alpha: 0.05
+    effect_size_min: 0.30
+
+layer3_jury:
+  n_bootstrap: 1000
+  bootstrap_seed: 42
+  thresholds:
+    kappa_min: 0.80
+    alignment_min: 0.90
+    disagreement_std_max: 1.0
+    critical_stratum_kappa_min: 0.85
+
+drift_monitoring:
+  evaluation_frequency_hours: 24
+  kappa_degradation_trigger: 0.05
+  window_size: 100
+
+audit_trail:
+  hash_algorithm: "sha256"
+  retention_years: 5
+  format: "jsonl"
+  chain_verification_on_read: true
